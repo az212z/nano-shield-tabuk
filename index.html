@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نانو شيلد للعناية بالسيارات | حماية الطلاء PPF والنانو سيراميك والتلميع في تبوك - تبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #090d14;
+      --card: #111824;
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text: #f8fafc;
+      --border: rgba(56,189,248,0.24);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(12, 12, 16, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .active-cat {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--bg) !important;
+      border-color: transparent !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.2deg); }
+    }
+    .float-anim {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.18); }
+      50% { box-shadow: 0 0 32px 6px rgba(255,255,255,0.08); }
+    }
+    .glow-btn {
+      animation: pulseGlow 3.5s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Live Canvas (Remotion-Inspired 60fps Particle Motion) -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+          ن
+        </div>
+        <div>
+          <div class="font-black text-lg leading-tight">نانو شيلد للعناية بالسيارات</div>
+          <div class="text-[11px] opacity-70 tracking-wider">NANO SHIELD AUTO CARE • تبوك</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-bold">
+        <a href="#services" class="hover:opacity-100 opacity-80 transition">الخدمات والمنتجات</a>
+        <a href="#packages" class="hover:opacity-100 opacity-80 transition">الباقات والعروض</a>
+        <a href="#reviews" class="hover:opacity-100 opacity-80 transition">آراء العملاء</a>
+        <a href="#location" class="hover:opacity-100 opacity-80 transition">الموقع وساعات العمل</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2 transition cursor-pointer" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+          <span>سلة الطلب</span>
+          <span id="cartCount" class="w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#818cf8;color:#090d14;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold" style="background:#111824;border:1px solid rgba(56,189,248,0.24);color:#818cf8;">
+          <span>★ 4.8 على قوقل ماب</span>
+          <span>•</span>
+          <span>عناية وتلميع السيارات</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.18]">
+          حماية فائقة ولمعان <span class='gradient-text'>الوكالة الدائم</span> لسيارتك
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 leading-relaxed max-w-2xl">
+          أفلام حماية الطلاء PPF ذاتية الالتئام، نانو سيراميك أمريكي بضمان 5 سنوات، عزل حراري، وتلميع داخلي وخارجي عميق في تبوك.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#services" class="px-8 py-4 rounded-2xl font-black text-base transition-transform hover:scale-105 glow-btn" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+            احجز خدمة سيارتك الآن
+          </a>
+          <a href="https://wa.me/966543207711?text=نانو شيلد للعناية بالسيارات" target="_blank" rel="noopener" class="px-7 py-4 rounded-2xl font-bold text-base transition hover:opacity-90" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            تواصل مباشر واتساب (054 320 7711)
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6">
+          <div class="p-5 rounded-2xl text-center" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#818cf8;">5 سنوات</div>
+            <div class="text-xs md:text-sm opacity-75">ضمان معتمد</div>
+        </div><div class="p-5 rounded-2xl text-center" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#818cf8;">99%</div>
+            <div class="text-xs md:text-sm opacity-75">عزل الأشعة فوق البنفسجية</div>
+        </div><div class="p-5 rounded-2xl text-center" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#818cf8;">+1500</div>
+            <div class="text-xs md:text-sm opacity-75">سيارة تمت حمايتها</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] overflow-hidden p-3 float-anim" style="background:#111824;border:1px solid rgba(56,189,248,0.24);box-shadow:0 30px 70px rgba(0,0,0,0.45);">
+          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="نانو شيلد للعناية بالسيارات" class="w-full h-[420px] object-cover rounded-[1.5rem]" loading="eager" />
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs opacity-65">الفرع الرئيسي - تبوك</div>
+              <div class="font-extrabold text-sm mt-0.5">السلام — طريق الملك خالد</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold" style="background:rgba(34,197,94,0.16);color:#4ade80;">
+              مفتوح اليوم • 9:00 ص – 11:00 م
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Banner -->
+  <section class="relative z-10 py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+      <div class="max-w-3xl">
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#818cf8;">لماذا يختارنا أهالي تبوك؟</div>
+        <p class="text-base md:text-lg leading-relaxed opacity-90">نحمي سيارتك من رمال وطرق المنطقة الشمالية وأشعة الشمس بأحدث تقنيات النانو سيراميك وأفلام الحماية المضمونة مع صيانة دورية مجانية.</p>
+      </div>
+      <a href="#location" class="shrink-0 px-6 py-3.5 rounded-2xl font-extrabold text-sm" style="border:1px solid #818cf8;color:#818cf8;">
+        عرض الموقع على الخريطة
+      </a>
+    </div>
+  </section>
+
+  <!-- Services / Catalog -->
+  <section id="services" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#818cf8;">قائمة الخدمات والمنتجات</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">اختر ما يناسبك وأضفه لسلة الطلب</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="catBar">
+          <button onclick="filterItems('all', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active-cat" style="border:1px solid rgba(56,189,248,0.24);">جميع الخدمات</button><button onclick="filterItems('ppf', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.24);">حماية PPF</button><button onclick="filterItems('nano', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.24);">نانو سيراميك</button><button onclick="filterItems('detailing', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.24);">تلميع وغسيل</button>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-extrabold tracking-wider" style="color:#818cf8;">باقات حصرية</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">باقات مصممة بعناية وتوفير أعلى</h2>
+        <p class="text-sm opacity-75 mt-2">اطلب الباقة مباشرة عبر واتساب بدون أي رسوم إضافية أو عمولات تطبيقات</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#818cf8;">توفير متكامل</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة التلميع والعزل</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#38bdf8;">990</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> تلميع داخلي وخارجي شامل</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> عزل حراري لكامل الزجاج</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> طبقة واكس حماية مجانية</li></ul>
+            <button onclick="quickOrderPackage('باقة التلميع والعزل', 990)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            <span class="absolute -top-3 left-6 px-3 py-1 rounded-full text-xs font-extrabold" style="background:#818cf8;color:#090d14;">وفر 450 ر.س</span>
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#818cf8;">الأكثر مبيعاً</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة النانو المتكاملة</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#38bdf8;">1650</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> نانو سيراميك خارجي 3 طبقات</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> نانو داخلي للمقاعد والديكور</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> عزل حراري للزجاج</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> صيانة مجانية كل 6 أشهر</li></ul>
+            <button onclick="quickOrderPackage('باقة النانو المتكاملة', 1650)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#818cf8;">حماية الوكالة</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة الحماية الشاملة VIP</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#38bdf8;">3400</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> حماية مقدمة PPF ذاتي الالتئام</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> نانو سيراميك لباقي الهيكل</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> عزل حراري + حماية شمعات</li><li class="flex items-center gap-2 text-sm"><span style="color:#818cf8;">✦</span> ضمان مكتوب 5 سنوات</li></ul>
+            <button onclick="quickOrderPackage('باقة الحماية الشاملة VIP', 3400)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#818cf8;">تجارب العملاء في تبوك</span>
+          <h2 class="text-3xl font-black mt-1">تقييم 4.8 من 5 على خرائط قوقل</h2>
+        </div>
+        <div class="text-sm opacity-75">آراء من زوار الفرع</div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">ماجد</div>
+                <div class="text-sm" style="color:#818cf8;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"ركبت عندهم حماية مقدمة ونانو سيراميك لسيارتي الجديدة، شغل نظيف وقص إلكتروني دقيق."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">بندر</div>
+                <div class="text-sm" style="color:#818cf8;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"التلميع الداخلي رجّع السيارة كأنها طالعة من الوكالة، أنصح فيهم بقوة."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#111824;border:1px solid rgba(56,189,248,0.24);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">عبدالعزيز</div>
+                <div class="text-sm" style="color:#818cf8;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"العزل الحراري فرق معي كثير في صيف تبوك والتعامل قمة في الاحترافية."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <footer id="location" class="relative z-10 pt-16 pb-12 px-4 sm:px-6 mt-10" style="background:#111824;border-top:1px solid rgba(56,189,248,0.24);">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-12" style="border-bottom:1px solid rgba(56,189,248,0.24);">
+      <div>
+        <div class="font-black text-2xl mb-3">نانو شيلد للعناية بالسيارات</div>
+        <p class="text-sm opacity-75 leading-relaxed">حماية الطلاء PPF والنانو سيراميك والتلميع في تبوك — نخدم جميع أحياء مدينة تبوك (العليا، المروج، السليمانية، المصيف، الورود، الفيصلية، القادسية).</p>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#818cf8;">العنوان وساعات العمل</div>
+        <ul class="space-y-2 text-sm opacity-85">
+          <li>📍 تبوك — حي السلام، طريق الملك خالد</li>
+          <li>🕒 يومياً: 9:00 ص – 11:00 م</li>
+          <li>📞 هاتف / واتساب: <span dir="ltr">054 320 7711</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#818cf8;">اطلب أو احجز الآن</div>
+        <p class="text-sm opacity-75 mb-4">تواصل مباشر مع إدارة الفرع لتأكيد الحجز أو الطلب الفوري.</p>
+        <a href="https://wa.me/966543207711" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-2xl font-extrabold text-sm" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+          مراسلة واتساب الفورية
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs opacity-60 gap-2">
+      <div>© 2026 نانو شيلد للعناية بالسيارات - تبوك. جميع الحقوق محفوظة.</div>
+      <div>تم التصميم والتطوير بمعايير تجربة مستخدم فاخرة</div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart / Booking Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md p-6 flex flex-col justify-between overflow-y-auto" style="background:#090d14;border-right:1px solid rgba(56,189,248,0.24);">
+      <div>
+        <div class="flex items-center justify-between pb-4" style="border-bottom:1px solid rgba(56,189,248,0.24);">
+          <h3 class="text-xl font-black">ملخص الطلب / الحجز</h3>
+          <button onclick="toggleCart()" class="w-9 h-9 rounded-xl font-bold cursor-pointer" style="background:#111824;">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="py-5 space-y-3"></div>
+
+        <div class="space-y-3 pt-4" style="border-top:1px solid rgba(56,189,248,0.24);">
+          <label class="block text-xs font-bold opacity-80">الاسم الكريم</label>
+          <input id="custName" type="text" placeholder="مثال: عبدالله البلوي" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111824;border:1px solid rgba(56,189,248,0.24);color:#f8fafc;" />
+
+          <label class="block text-xs font-bold opacity-80">الحي في تبوك / طريقة الاستلام</label>
+          <select id="custDistrict" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111824;border:1px solid rgba(56,189,248,0.24);color:#f8fafc;">
+            <option value="استلام من الفرع">استلام من الفرع (السلام)</option>
+            <option value="حي العليا">توصيل / خدمة منزلية — حي العليا</option>
+            <option value="حي المروج">توصيل / خدمة منزلية — حي المروج</option>
+            <option value="حي السليمانية">توصيل / خدمة منزلية — حي السليمانية</option>
+            <option value="حي المصيف">توصيل / خدمة منزلية — حي المصيف</option>
+            <option value="حي الورود">توصيل / خدمة منزلية — حي الورود</option>
+            <option value="حي الفيصلية">توصيل / خدمة منزلية — حي الفيصلية</option>
+          </select>
+
+          <label class="block text-xs font-bold opacity-80">ملاحظات إضافية أو الموعد المفضل</label>
+          <input id="custNotes" type="text" placeholder="مثال: الساعة 8 مساءً" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111824;border:1px solid rgba(56,189,248,0.24);color:#f8fafc;" />
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5" style="border-top:1px solid rgba(56,189,248,0.24);">
+        <div class="flex items-center justify-between text-lg font-black mb-4">
+          <span>الإجمالي التقديري</span>
+          <span style="color:#818cf8;"><span id="cartTotal">0</span> ر.س</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full py-4 rounded-2xl font-black text-base cursor-pointer transition hover:opacity-95" style="background:linear-gradient(135deg,#38bdf8,#818cf8);color:#090d14;">
+          إرسال الطلب عبر واتساب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{'id': 1, 'cat': 'nano', 'name': 'نانو سيراميك خارجي 3 طبقات (9H)', 'desc': 'حماية من الخدوش السطحية والأتربة مع لمعة زجاجية عميقة وضمان 3 سنوات.', 'price': 950, 'tag': 'الأكثر طلباً', 'img': 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80'}, {'id': 2, 'cat': 'ppf', 'name': 'حماية مقدمة السيارة PPF أمريكي', 'desc': 'تغطية الصدام الأمامي، الكبوت، الرفارف، والمرايات بفيلم ذاتي الالتئام.', 'price': 2400, 'tag': 'حماية قصوى', 'img': 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80'}, {'id': 3, 'cat': 'detailing', 'name': 'تلميع داخلي وخارجي ساطع بالبخار', 'desc': 'تنظيف المقاعد الجلد والمخمل، إزالة البقع، وتعطير المقصورة.', 'price': 380, 'tag': 'شامل', 'img': 'https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80'}, {'id': 4, 'cat': 'nano', 'name': 'عزل حراري نانو سيراميك لكامل الزجاج', 'desc': 'عزل حرارة الشمس بنسبة 85% متوافق مع أنظمة المرور وضمان 5 سنوات.', 'price': 750, 'tag': 'عزل فائق', 'img': 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'}, {'id': 5, 'cat': 'detailing', 'name': 'غسيل VIP تفصيلي بالواكس', 'desc': 'غسيل رغوي آمن بدون خدوش مع تلميع الجنوط والإطارات.', 'price': 95, 'tag': 'سريع', 'img': 'https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&w=700&q=80'}, {'id': 6, 'cat': 'ppf', 'name': 'حماية الشمعات والبيانو بلاك الداخلي', 'desc': 'حماية الأنوار الأمامية والديكورات الداخلية اللامعة من الخدوش.', 'price': 350, 'tag': 'وقاية', 'img': 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80'}];
+    const WHATSAPP_NUMBER = "966543207711";
+    const BRAND_NAME = "نانو شيلد للعناية بالسيارات";
+    let cart = [];
+
+    function renderItems(filter = 'all') {
+      const grid = document.getElementById('itemsGrid');
+      const list = filter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      grid.innerHTML = list.map(item => `
+        <div class="rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 reveal-card visible" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(12,12,16,0.78);color:var(--accent);backdrop-filter:blur(8px);">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-extrabold text-lg mb-1.5">${item.name}</h3>
+              <p class="text-xs opacity-75 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <div class="font-black text-xl" style="color:var(--primary);">${item.price} <span class="text-xs font-normal opacity-75">ر.س</span></div>
+            <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--bg);">
+              + أضف للطلب
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-cat'));
+      if (btn) btn.classList.add('active-cat');
+      renderItems(cat);
+    }
+
+    function addToCart(id) {
+      const found = ITEMS.find(i => i.id === id);
+      if (!found) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...found, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickOrderPackage(title, price) {
+      cart.push({ id: Date.now(), name: title, price: price, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const listEl = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      countEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-10 text-sm opacity-60">السلة فارغة حالياً — اختر خدمة أو منتجاً للبدء</div>';
+        return;
+      }
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="text-xs opacity-75">${item.price} ر.س × ${item.qty}</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-xs px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 cursor-pointer">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById('cartDrawer');
+      if (forceOpen === true) drawer.classList.remove('hidden');
+      else if (forceOpen === false) drawer.classList.add('hidden');
+      else drawer.classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert('يرجى إضافة خدمة أو منتج واحد على الأقل أولاً.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'عميل جديد';
+      const district = document.getElementById('custDistrict').value;
+      const notes = document.getElementById('custNotes').value.trim() || 'لا يوجد';
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const lines = cart.map(i => `• ${i.name} (العدد: ${i.qty}) = ${i.price * i.qty} ر.س`).join('%0A');
+      const msg = `مرحباً ${BRAND_NAME}، أرغب بتأكيد الطلب التالي:%0A%0A${lines}%0A%0A*الإجمالي:* ${total} ر.س%0A*الاسم:* ${name}%0A*الموقع/الخدمة:* ${district}%0A*ملاحظات:* ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+
+    // Ambient 60fps Particle Canvas
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.15,
+        alpha: Math.random() * 0.55 + 0.15
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = h + 10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `#818cf8`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    renderItems('all');
+    updateCartUI();
+  </script>
+</body>
+</html>
